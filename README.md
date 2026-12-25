@@ -20,7 +20,7 @@ The current draft contains 220 tasks across 11 categories, based on 55 selected 
 
 [Benchmark construction prompt](Clinical_Benchmark_Prompt.txt): the proposed selection and task-generation procedure.
 
-[Dataset summary](dataset_summary.md): draft counts and category breakdowns.
+[Dataset summary](dataset_summary.md): draft counts and category breakdowns. [JSON version](dataset_summary.json).
 
 ## Data access
 
