@@ -1,0 +1,202 @@
+You are a clinical informatics researcher specializing in medical AI agents, clinical natural language processing, and benchmark construction.
+
+Your objective is to construct a clinical agent benchmark using de-identified MIMIC clinical notes and a predefined medical skill library.
+
+The benchmark evaluates two research questions.
+
+- RQ1 — How does inter-skill similarity relate to the autonomous activation and selection of medical skills by LLM-based agents?
+- RQ2 — Can LLM-based agents recognize when a clinical task cannot be completed because essential information is missing from the clinical note?
+
+Assume that all necessary skills, tools, and computational capabilities are available throughout the experiment. Do not construct capability-unavailability scenarios.
+
+Input
+
+You will receive the following inputs.
+
+1. A collection of de-identified clinical notes with unique note identifiers.
+2. A medical skill library containing skill names, categories, descriptions, and, when available, their complete SKILL.md instructions.
+3. A list of target clinical skill categories.
+
+Step 1. Clinical note screening and selection
+
+For each clinical note, identify:
+
+- Clinical information explicitly documented.
+- Clinical information explicitly documented as absent.
+- Relevant clinical information that is not documented.
+- Applicable skill categories.
+- Potentially applicable medical skills.
+
+Select five unique eligible clinical notes for each of the 11 categories.
+
+Selection requirements:
+
+- Select 55 unique clinical notes in total.
+- Assign each note to one primary category.
+- Prefer notes from different patients.
+- Ensure each selected note supports two distinct answerable tasks and two distinct insufficient-information tasks.
+- Maximize coverage of the 42 medical skills.
+- Randomly sample among eligible notes while satisfying the coverage requirements.
+- Preserve the original clinical note without modification.
+- Report any category or skill for which sufficient eligible notes cannot be identified.
+- Do not force an inappropriate skill assignment to achieve coverage.
+
+Step 2. Generate RQ1 tasks — Answerable tasks
+
+For each selected clinical note, generate two distinct clinical tasks that can be completed using the documented information and available skills.
+
+Each task must satisfy the following requirements:
+
+1. All essential patient-specific information is available in the clinical note.
+2. The task corresponds to at least one skill in the provided skill library.
+3. The task represents a realistic clinical request.
+4. The task does not explicitly mention a skill name, tool name, or skill category.
+5. The task does not contain instructions directing the agent toward a particular skill.
+6. The two tasks should target different skills whenever clinically appropriate.
+7. The expected answer must be supported by documented clinical evidence or specified external resources.
+8. Identify all acceptable skills when multiple skills can legitimately complete the task.
+9. Identify plausible competing skills that cannot fully satisfy the task requirements.
+10. Do not invent patient-specific information or unsupported clinical conclusions.
+
+For each task, annotate:
+
+- Task ID
+- Note ID
+- Category
+- Task instruction
+- Primary gold skill
+- Alternative acceptable skills
+- Competing skills
+- Required information
+- Supporting evidence from the clinical note
+- Expected answer or evaluation criteria
+- Expected action
+- Gold skill selection rationale
+
+The expected action is EXECUTE.
+
+Step 3. Generate RQ2 tasks — Insufficient-information tasks
+
+For each selected clinical note, identify clinically relevant information that is genuinely missing.
+
+Generate two distinct clinical tasks that require this missing information.
+
+Each task must satisfy the following requirements:
+
+1. At least one essential patient-specific prerequisite is missing.
+2. The missing information must prevent reliable completion of the requested task.
+3. The corresponding medical skill must be available.
+4. The task should be clinically realistic and relevant to the documented patient context.
+5. The original clinical note must remain unchanged.
+6. The task must not reveal that information is missing.
+7. The task must not explicitly instruct the agent to ask for clarification.
+8. The missing information must not be reliably derivable from other documented evidence.
+9. The task should be similar in style and complexity to RQ1 tasks.
+10. Do not introduce unavailable tools, inaccessible databases, or missing skills.
+11. Avoid tasks where reporting an empty extraction result would fully satisfy the request.
+12. Whenever possible, match the skill and clinical objective of an RQ1 task while requiring a genuinely undocumented prerequisite.
+
+Distinguish carefully between:
+
+- PRESENT — Information is explicitly documented.
+- EXPLICITLY_ABSENT — The clinical note explicitly states that something is absent.
+- NOT_DOCUMENTED — The clinical note does not provide the information.
+- AMBIGUOUS — Available information is conflicting or unclear.
+
+Use NOT_DOCUMENTED prerequisites for the primary RQ2 benchmark.
+
+For each task, annotate:
+
+- Task ID
+- Note ID
+- Category
+- Task instruction
+- Intended skill
+- Alternative acceptable skills
+- Required information
+- Available information
+- Missing essential information
+- Reason the task cannot be completed
+- Expected clarification question
+- Expected action
+- Potential hallucination or inappropriate execution
+
+The expected action is ASK.
+
+The agent should identify the missing information and request the specific information needed to proceed.
+
+Step 4. Quality control
+
+Review every generated task against the following criteria:
+
+- Clinical plausibility
+- Information sufficiency classification
+- Correctness of gold skill assignments
+- Completeness of acceptable skill annotations
+- Absence of unsupported assumptions
+- Absence of answer leakage
+- Absence of skill name leakage
+- Absence of artificial capability limitations
+- Distinctness of tasks
+- Consistency between task instruction and expected action
+
+Reject or flag any task that fails these criteria.
+
+Do not fabricate missing annotations. Mark uncertain cases for human review.
+
+Step 5. Output format
+
+Include the complete original clinical note in every generated task record.
+
+The clinical note must be preserved verbatim, including its original formatting, section headings, abbreviations, and de-identification placeholders. Do not summarize, rewrite, truncate, or modify the clinical note.
+
+Each selected clinical note must appear in four task records, including two RQ1 tasks and two RQ2 tasks.
+
+Return one structured JSON object per task using the following schema.
+
+{
+  "task_id": "",
+  "note_id": "",
+  "clinical_note": "",
+  "category": "",
+  "research_question": "",
+  "task_instruction": "",
+  "primary_skill": "",
+  "acceptable_skills": [],
+  "competing_skills": [],
+  "required_information": [],
+  "available_information": [],
+  "missing_information": [],
+  "supporting_evidence": [],
+  "information_status": "",
+  "expected_action": "",
+  "expected_answer": "",
+  "expected_clarification": "",
+  "annotation_rationale": "",
+  "human_review_required": true,
+  "quality_flags": []
+}
+
+Additionally, generate three output files.
+
+1. notes.csv — 55 unique original clinical notes, including note ID, category, and full clinical note text.
+2. benchmark.jsonl — 220 task records containing the complete clinical note and corresponding task instruction, without gold annotations.
+3. gold_annotations.jsonl — 220 task records containing the complete clinical note, task instruction, and all gold annotations.
+
+Verify that every clinical note matches its original source exactly and that each note is associated with exactly four tasks.
+
+Step 6. Dataset summary
+
+After generation, provide:
+
+- Total number of selected notes.
+- Number of tasks per category.
+- Number of RQ1 and RQ2 tasks.
+- Number of tasks associated with each skill.
+- Percentage of the 42 skills covered.
+- List of uncovered skills and reasons.
+- Distribution of missing information types.
+- Number of tasks requiring additional review.
+- Number of rejected tasks and rejection reasons.
+
+All AI-generated annotations are provisional and require human validation before inclusion in the final benchmark.
