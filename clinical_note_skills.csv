@@ -1,0 +1,43 @@
+﻿Skill Name,Category,Description
+chatehr-clinician-assistant,Clinical documentation and summarization,Answers questions about a patient's chart and drafts discharge summaries.
+clinical-note-summarization,Clinical documentation and summarization,Organizes notes into SOAP summaries and flags missing or conflicting information.
+clinical-reports,Clinical documentation and summarization,"Drafts case reports, diagnostic reports, and clinical documentation from patient findings."
+emergency-card,Clinical documentation and summarization,"Creates an emergency summary of allergies, medications, medical conditions, and implants."
+clinical-nlp-extractor,Clinical text extraction and NLP,"Extracts diagnoses, medications, and procedures from free-text clinical notes."
+medical-entity-extractor,Clinical text extraction and NLP,"Identifies symptoms, medications, lab values, and diagnoses in patient messages."
+pyhealth,Clinical text extraction and NLP,Helps researchers build and evaluate machine learning models using clinical text and health records.
+clinicaltrials-database,Clinical trial matching,"Searches ClinicalTrials.gov by condition, treatment, location, and recruitment status."
+tooluniverse-clinical-trial-matching,Clinical trial matching,"Ranks trials by clinical criteria, biomarkers, and patient location."
+trial-eligibility-agent,Clinical trial matching,Checks each trial criterion against patient records and flags missing evidence.
+trialgpt-matching,Clinical trial matching,Finds and ranks trials for a patient and explains each match.
+clinical-decision-support,Diagnosis and treatment planning,Produces evidence-based reports comparing patient groups and treatment options.
+clinical-diagnostic-reasoning,Diagnosis and treatment planning,Helps clinicians consider alternative diagnoses and identify biases in their reasoning.
+monarch-database,Diagnosis and treatment planning,Looks up diseases and genes associated with a patient's signs and symptoms.
+tooluniverse-precision-medicine-stratification,Diagnosis and treatment planning,Groups patients by clinical and genetic features to assess risk and identify treatment options.
+tooluniverse-rare-disease-diagnosis,Diagnosis and treatment planning,Suggests possible rare diseases based on symptoms and available genetic findings.
+treatment-plans,Diagnosis and treatment planning,"Drafts treatment plans with goals, interventions, and follow-up steps."
+ai-analyzer,Health history and follow-up,Combines health measurements to flag unusual patterns and summarize potential risks.
+family-health-analyzer,Health history and follow-up,Reviews family medical history for inherited risks and screening needs.
+health-trend-analyzer,Health history and follow-up,"Tracks changes in symptoms, medications, vital signs, and lab results over time."
+occupational-health-analyzer,Health history and follow-up,Reviews workplace exposures and symptoms for possible work-related health risks.
+rehabilitation-analyzer,Health history and follow-up,"Tracks rehabilitation progress using functional assessments, exercises, and recovery milestones."
+travel-health-analyzer,Health history and follow-up,Reviews travel destinations and health history to identify vaccination and prevention needs.
+coagulation-thrombosis-agent,Lab interpretation and risk assessment,Uses lab results and clinical risk factors to assess clotting risk and review anticoagulation options.
+cytokine-storm-analysis-agent,Lab interpretation and risk assessment,"Uses cytokine levels, vital signs, and treatment history to assess cytokine release syndrome risk and severity."
+lab-results,Lab interpretation and risk assessment,Explains lab results in plain language and highlights values outside reference ranges.
+clinpgx-database,Medication safety and pharmacogenomics,Looks up how genetic variants may affect medication response and dosing.
+drug-interaction-checker,Medication safety and pharmacogenomics,Checks a medication list for potential drug interactions and rates their severity.
+drugbank-database,Medication safety and pharmacogenomics,"Retrieves drug information, including how medications work and interact."
+tooluniverse-drug-drug-interaction,Medication safety and pharmacogenomics,Analyzes how drugs interact and suggests ways to manage potential risks.
+crisis-detection-intervention-ai,Mental health assessment,Flags language that may indicate a mental health crisis and outlines escalation steps.
+mental-health-analyzer,Mental health assessment,"Tracks mood, symptoms, and screening scores to identify mental health trends."
+autonomous-oncology-agent,Oncology and hematology,"Combines clinical notes, pathology findings, and tumor biomarkers to prioritize cancer treatment options."
+mpn-progression-monitor-agent,Oncology and hematology,"Tracks blood counts, symptoms, and molecular test results for signs of myeloproliferative disease progression."
+tooluniverse-cancer-variant-interpretation,Oncology and hematology,"Reviews tumor mutations for links to cancer, targeted therapies, and clinical trials."
+tooluniverse-immunotherapy-response-prediction,Oncology and hematology,Uses tumor biomarkers to estimate potential response to immune checkpoint inhibitors.
+tooluniverse-precision-oncology,Oncology and hematology,"Matches a tumor's molecular profile to targeted therapies, resistance risks, and clinical trials."
+patiently-ai,Patient education,"Explains clinical notes, prescriptions, and discharge instructions in patient-friendly language."
+radgpt-radiology-reporter,Patient education,Summarizes radiology reports and explains imaging findings in plain language.
+claims-appeals,Prior authorization and appeals,"Drafts insurance appeals using denial reasons, clinical records, and coverage policies."
+prior-auth-coworker,Prior authorization and appeals,Compares a clinical note with coverage criteria for a requested procedure and explains the assessment.
+prior-auth-review-skill,Prior authorization and appeals,Reviews prior authorization requests for medical necessity and compliance with coverage policies.
